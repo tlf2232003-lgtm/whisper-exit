@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none';" />
+  <title>WhisperExit — Offline OpenAI Audio Deprecation Repo Scanner</title>
+  <meta name="description" content="Scan code offline before OpenAI retires whisper-1, gpt-4o-transcribe*, diarization &amp; /v1/audio/translations on Feb 26, 2027 (mini 03-20 Jan 20). No key." />
+  <link rel="canonical" href="https://tlf2232003-lgtm.github.io/whisper-exit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="WhisperExit: Audit OpenAI Audio Models &amp; Response Formats Offline" />
+  <meta property="og:description" content="Flag whisper-1, gpt-4o-transcribe*, /v1/audio/translations, srt/vtt, verbose_json &amp; diarized_json before Jan 20 &amp; Feb 26, 2027 shutdowns. Zero API keys." />
+  <meta property="og:url" content="https://tlf2232003-lgtm.github.io/whisper-exit/" />
+  <meta property="og:image" content="https://tlf2232003-lgtm.github.io/whisper-exit/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WhisperExit: Audit OpenAI Audio Models &amp; Response Formats Offline" />
+  <meta name="twitter:description" content="Flag whisper-1, gpt-4o-transcribe*, /v1/audio/translations, srt/vtt, verbose_json &amp; diarized_json before Jan 20 &amp; Feb 26, 2027 shutdowns. Zero API keys." />
+  <meta name="twitter:image" content="https://tlf2232003-lgtm.github.io/whisper-exit/og-image.png" />
+  <link rel="stylesheet" href="assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "WhisperExit",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser (100% Offline Local)",
+        "url": "https://tlf2232003-lgtm.github.io/whisper-exit/",
+        "description": "100% offline scanner for OpenAI speech-to-text & translation deprecations (Jan 20 & Feb 26, 2027), feature-loss audit (timestamps, SRT/VTT, diarization, verbose_json), and honest per-minute pricing calculator.",
+        "offers": { "@type": "Offer", "price": "19", "priceCurrency": "USD" }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is swapping whisper-1 to gpt-transcribe a drop-in change?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Swapping the model name alone does not preserve every capability. Word timestamps and srt/vtt subtitles are tied to whisper-1, speaker diarization is tied to gpt-4o-transcribe-diarize, and full-audio English translation is tied to whisper-1 with /v1/audio/translations. gpt-transcribe uses json and does not support verbose_json or diarized_json."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What replaces /v1/audio/translations on February 26, 2027?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "OpenAI lists /v1/realtime/translations using gpt-realtime-translate for streaming translation—not gpt-transcribe."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does moving to gpt-transcribe always save 25%?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Official pricing is $0.0045/min (~$0.27/hr) for gpt-transcribe versus $0.006/min (~$0.36/hr) for whisper-1 (~25% lower). However, if you currently use gpt-4o-mini-transcribe (~$0.003/min per third-party reference), moving to gpt-transcribe increases per-minute cost."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <div class="card hero">
+      <div class="badge-row">
+        <span class="badge accent">100% Local &middot; Zero Upload &middot; CSP connect-src 'none'</span>
+        <span class="badge warn">Jan 20, 2027 (mini 2025-03-20) &middot; Feb 26, 2027 (whisper-1 &amp; 4o audio)</span>
+        <span class="badge">Zero API Keys &middot; Zero Unverified Affiliates</span>
+      </div>
+      <h1>OpenAI whisper-1 &amp; gpt-4o-transcribe (Feb 26, 2027) Offline Code Scanner</h1>
+      <p class="lead">Offline scanner for OpenAI's <strong>Jan 20 &amp; Feb 26, 2027</strong> speech-to-text and translation deprecations (<code>whisper-1</code>, <code>gpt-4o-transcribe*</code>, <code>gpt-4o-transcribe-diarize</code>, <code>/v1/audio/translations</code>) — catches <code>verbose_json</code>, <code>srt</code>/<code>vtt</code>, timestamp, and diarization feature gaps plus honest per-minute cost math.</p>
+      <div class="alert warn">
+        <strong>Honest Scope Guardrail:</strong> Static code/workflow scanning locates model IDs, endpoints, and <code>response_format</code> flags only — it <strong>cannot</strong> prove production will break. Swapping to <code>gpt-transcribe</code> is <strong>not</strong> automatically drop-in compatible for timestamps, SRT/VTT, or diarization, nor does every workload require rewriting to Realtime.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>1. Offline Speech-to-Text &amp; Translation Code Scanner</h2>
+      <p class="muted">Paste or load JS/TS, Python, curl, or workflow files. Pasted OpenAI keys (<code>sk-*</code>, <code>Bearer</code>) are auto-redacted before display or export.</p>
+      <div class="btn-row" style="margin-bottom: 10px;">
+        <button type="button" class="primary" id="btnLoadSample">Load Sample Audio API Code</button>
+        <button type="button" id="btnClearFiles">Clear</button>
+        <label class="file-btn">Load Local Files (.js, .ts, .py, .sh, .yml, .json)<input type="file" id="fileInput" multiple /></label>
+      </div>
+      <div id="fileStatus" class="muted" style="margin-bottom: 8px;"></div>
+      <label for="codeInput">Paste code or workflow files</label>
+      <textarea id="codeInput" rows="10" placeholder="Paste OpenAI audio transcription / translation code here..."></textarea>
+
+      <div class="kpi-grid" id="scanKpiGrid" style="margin-top: 14px;"></div>
+
+      <div class="table-wrap" style="margin-top: 14px;">
+        <table>
+          <thead>
+            <tr>
+              <th>File : Line</th>
+              <th>Cutoff / Risk</th>
+              <th>Finding</th>
+              <th>Snippet (Redacted)</th>
+              <th>Official Migration Note</th>
+            </tr>
+          </thead>
+          <tbody id="findingsBody">
+            <tr><td colspan="5" class="muted">Paste code or click "Load Sample Audio API Code" to run the offline scan.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>2. Honest Per-Minute Cost Comparator (Not All Legacy Models Save 25%)</h2>
+      <p class="muted">Official OpenAI rates: <code>gpt-transcribe</code> is <code>$0.0045/min</code> (~<code>$0.27/hr</code>) and <code>whisper-1</code> is <code>$0.006/min</code> (~<code>$0.36/hr</code>, ~25% reduction). <code>gpt-4o-mini-transcribe</code> (~<code>$0.003/min</code> third-party reference, editable below) actually <strong>increases</strong> in cost when moving to <code>gpt-transcribe</code>.</p>
+      <div class="grid-2">
+        <div>
+          <label for="currentModel">Current Deprecated Model</label>
+          <select id="currentModel">
+            <option value="whisper-1">whisper-1 ($0.006/min official)</option>
+            <option value="gpt-4o-mini-transcribe">gpt-4o-mini-transcribe (~$0.003/min ref, editable)</option>
+            <option value="gpt-4o-transcribe">gpt-4o-transcribe (custom/editable rate)</option>
+          </select>
+        </div>
+        <div>
+          <label for="monthlyHours">Monthly Audio Volume (Hours)</label>
+          <input type="number" id="monthlyHours" value="500" min="0" step="10" />
+        </div>
+        <div>
+          <label for="currentRatePerMin">Current Rate ($ / minute, editable)</label>
+          <input type="number" id="currentRatePerMin" value="0.006" min="0" step="0.0005" />
+        </div>
+        <div>
+          <label for="targetRatePerMin">Target gpt-transcribe Rate ($ / minute, official $0.0045)</label>
+          <input type="number" id="targetRatePerMin" value="0.0045" min="0" step="0.0005" />
+        </div>
+      </div>
+
+      <div class="kpi-grid" id="costKpiGrid" style="margin-top: 14px;"></div>
+      <div id="costAlert" style="margin-top: 12px;"></div>
+    </div>
+
+    <div class="card">
+      <h2>3. Pro Offline Migration &amp; Audit Pack</h2>
+      <div class="badge-row" style="margin-bottom: 10px;">
+        <span class="badge accent" id="proPriceBadge">Pro $19 one-time</span>
+        <span class="badge">Offline .md, .json &amp; Jan 20 / Feb 26 .ics Exports</span>
+      </div>
+      <p class="muted" id="proStatus">Enter unlock code (WHEX-PRO-XXXX) to export redacted Markdown/JSON migration audits and the Jan 20 &amp; Feb 26, 2027 deprecation calendar (.ics).</p>
+      <div class="btn-row" id="proUnlockRow" style="margin-bottom: 10px;">
+        <input type="text" id="unlockCode" placeholder="WHEX-PRO-XXXX" style="max-width: 220px;" />
+        <button type="button" class="primary" id="btnUnlockPro">Unlock Pro</button>
+        <a id="checkoutLink" href="https://soldevtools.sell.app" target="_blank" rel="noopener" class="file-btn">Get Pro Offline Pack</a>
+      </div>
+      <div class="btn-row">
+        <button type="button" id="btnExportMd" disabled>Export Migration Audit (.md)</button>
+        <button type="button" id="btnExportJson" disabled>Export Findings &amp; Cost (.json)</button>
+        <button type="button" id="btnExportIcs" disabled>Export Deadlines (.ics)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Official Primary Sources</h2>
+      <ul class="muted">
+        <li><a href="https://developers.openai.com/api/docs/deprecations" target="_blank" rel="noopener">OpenAI API Deprecations (Jan 20 &amp; Feb 26, 2027 audio shutdowns)</a></li>
+        <li><a href="https://developers.openai.com/api/docs/guides/speech-to-text" target="_blank" rel="noopener">OpenAI Speech-to-Text Guide (feature support matrix)</a></li>
+        <li><a href="https://developers.openai.com/cookbook/examples/migrating_from_whisper_to_gpt_transcribe" target="_blank" rel="noopener">OpenAI Cookbook — Migrating from Whisper to gpt-transcribe</a></li>
+        <li><a href="https://developers.openai.com/api/docs/models/gpt-transcribe" target="_blank" rel="noopener">OpenAI Model Pricing — gpt-transcribe ($0.0045/min)</a></li>
+      </ul>
+      <p class="muted" id="affiliateDisclosure" style="margin-top: 10px;"></p>
+    </div>
+  </div>
+
+  <script src="assets/config.js"></script>
+  <script src="assets/affiliates.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

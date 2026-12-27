@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tlf2232003-lgtm.github.io/whisper-exit/sitemap.xml
